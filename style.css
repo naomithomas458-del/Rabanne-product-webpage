@@ -780,3 +780,102 @@ header nav { width: 100%; gap: 18px; }
   .about-page .about-section { padding: 120px 5% 50px; }
   .contact { padding: 120px 5% 55px; }
 }
+
+
+/* ===== Mobile navigation visibility fix ===== */
+@media screen and (max-width: 900px) {
+  body > header {
+    display: block !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10000 !important;
+    padding: 14px 0 !important;
+    background: rgba(20, 24, 29, 0.96) !important;
+  }
+  body > header > .container {
+    display: block;
+    width: 92%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  body > header nav {
+    display: flex !important;
+    width: 100%;
+    min-height: 44px;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+  }
+  body > header .logo {
+    display: block !important;
+    visibility: visible !important;
+    flex: 0 0 auto;
+  }
+  body > header .menu-toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 1px solid rgba(255, 221, 51, .65);
+    border-radius: 9px;
+    background: #1b2029;
+    color: #ffdd33;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  body > header .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+  }
+  body > header .nav-actions .cart { display: none !important; }
+  body > header .nav-actions .btn {
+    display: inline-flex;
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  body > header .menu {
+    display: none !important;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 4%;
+    right: 4%;
+    z-index: 10001;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 10px;
+    border: 1px solid rgba(255, 221, 51, .25);
+    border-radius: 14px;
+    background: #171c24;
+    box-shadow: 0 16px 35px rgba(0,0,0,.35);
+  }
+  body > header .menu.menu-open {
+    display: flex !important;
+  }
+  body > header .menu a {
+    display: block;
+    margin: 0;
+    padding: 13px 14px;
+    color: #fff;
+    border: 0;
+  }
+}
+@media screen and (max-width: 420px) {
+  body > header .logo { font-size: 1.05rem; }
+  body > header .nav-actions .btn { padding: 8px 9px; font-size: 11px; }
+}
