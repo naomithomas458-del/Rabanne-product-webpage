@@ -17,12 +17,14 @@
 
         <div class="menu">
           <a class="active" href="#">Home</a>
-          <a href="#">Features</a>
+          <a href="#features">Features</a>
           <a href="https://www.bing.com/shop?q=rabanne+perfume&FORM=SHOPPA&originIGUID=5388618573124D6A94F59500C6C4136C" class="active">Shop</a>
-          <a href="#">Reviews</a>
+          <a href="#reviews">Reviews</a>
           <a href="faq.html">FAQ</a>
           <a href="contact.html">Contact</a>
         </div>
+
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 
         <div class="nav-actions">
           <div class="cart">🛒 <span>0</span></div>
@@ -73,7 +75,7 @@
     </div>
   </section>
 
-  <section class="features-bar">
+  <section class="features-bar" id="features">
     <div class="container features-card">
       <div class="feature">
         <div class="icon">🫚</div>
@@ -157,7 +159,7 @@
     </div>
   </section>
 
-  <section class="testimonials">
+  <section class="testimonials" id="reviews">
     <div class="container">
       <div class="eyebrow">What Our Users Say</div>
       <h2>Loved by Thousands</h2>
@@ -266,5 +268,25 @@
     </div>
   </footer>
 
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".menu");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("menu-open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  menu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      menu.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    });
+  });
+</script>
 </body>
 </html>
